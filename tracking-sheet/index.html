@@ -79,12 +79,23 @@
     </div>
 
     <div class="search-container">
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Search by title..."
-        oninput="handleSearch()"
-      />
+      <div class="search-input-box">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by title..."
+          oninput="handleSearch()"
+        />
+        <button
+          type="button"
+          id="search-clear-btn"
+          class="search-clear-btn"
+          aria-label="clear search"
+          title="clear search"
+        >
+          ✕
+        </button>
+      </div>
       <select id="type-filter" onchange="handleSearch()">
         <option value="All">All Types</option>
         <option value="Anime">Anime</option>

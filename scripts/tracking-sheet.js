@@ -172,6 +172,16 @@ function switchTab(year, options = {}) {
   currentYear = validYear;
   document.body.dataset.year = validYear;
 
+  if (searchInput) {
+    searchInput.value = "";
+    updateSearchClearVisibility();
+  }
+
+  const typeFilter = document.getElementById("type-filter");
+  if (typeFilter) {
+    typeFilter.value = "All";
+  }
+
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     const btnYear = (btn.dataset.year || btn.textContent || "").trim();
     btn.classList.toggle("active", btnYear === validYear);
@@ -321,7 +331,7 @@ function renderTables() {
           if (filter === "anime") {
             if (rowType !== "anime" && rowType !== "anime (film)") return false;
           } else if (filter === "film") {
-            if (rowType !== "film" && rowType !== "anime (film)") return false;
+            if (rowType !== "film") return false;
           } else {
             if (rowType !== filter) return false;
           }
@@ -417,7 +427,7 @@ function renderTables() {
   if (totalMatches === 0) {
     const noResults = document.createElement("p");
     noResults.className = "no-results";
-    noResults.textContent = "No entries found matching criteria.";
+    noResults.textContent = "";
     container.appendChild(noResults);
   }
 
@@ -633,6 +643,9 @@ function closeCommentModal() {
 window.openCommentModal = openCommentModal;
 window.closeCommentModal = closeCommentModal;
 
+const searchInput = document.getElementById("search-input");
+const searchClearBtn = document.getElementById("search-clear-btn");
+
 fetch("../trackingsheet-last-updated.txt?v=" + Date.now())
   .then((response) => response.text())
   .then((timestamp) => {
@@ -644,7 +657,10 @@ fetch("../trackingsheet-last-updated.txt?v=" + Date.now())
   });
 
 document.getElementById("type-filter").value = "All";
-document.getElementById("search-input").value = "";
+if (searchInput) {
+  searchInput.value = "";
+  updateSearchClearVisibility();
+}
 
 switchTab(getInitialYear(), { syncUrl: true, replaceUrl: true });
 
@@ -728,3 +744,29 @@ function jumpToProgressLog(id) {
   window.location.href = `../progress-log/?id=${id}`;
 }
 window.jumpToProgressLog = jumpToProgressLog;
+
+function updateSearchClearVisibility() {
+  if (!searchInput || !searchClearBtn) return;
+  searchClearBtn.classList.toggle("is-visible", searchInput.value.length > 0);
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    updateSearchClearVisibility();
+    handleSearch();
+  });
+}
+
+if (searchClearBtn && searchInput) {
+  searchClearBtn.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+  });
+
+  searchClearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    updateSearchClearVisibility();
+    handleSearch();
+    searchInput.blur();
+    searchClearBtn.blur();
+  });
+}
