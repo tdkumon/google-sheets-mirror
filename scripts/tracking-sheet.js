@@ -8,6 +8,17 @@ let currentYear = "2026";
 let rawParsedRows = [];
 
 const YEAR_CONFIGS = {
+  /*2027: {
+    title: 2,
+    start: 4,
+    finish: 5,
+    extra: 6,
+    type: 8,
+    daysSpent: 9,
+    comment: 10,
+    id: 12,
+    thumbnail: 13,
+  },*/
   2026: {
     title: 2,
     start: 4,

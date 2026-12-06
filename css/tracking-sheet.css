@@ -1036,3 +1036,243 @@ body[data-year="2026"] .search-clear-btn {
 body[data-year="2026"] .search-clear-btn:hover {
   color: #46bdc6;
 }
+
+/* idwadiwijodwijoawjiowd */
+
+body[data-year="2027"] {
+  font-family: "Noto Sans", "Noto Sans JP", sans-serif;
+  background-color: #000000;
+  color: #f0f0f5;
+}
+
+body[data-year="2027"] td.title-major {
+  color: #ffffff;
+}
+
+body[data-year="2027"] td.col-meta {
+  font-size: 13px;
+  color: #b3b3c2;
+}
+
+body[data-year="2027"] #search-input,
+body[data-year="2027"] #type-filter {
+  font-family: "Noto Sans JP", sans-serif;
+  background: #222222;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 0px;
+  transition: border-color 0.1s ease;
+}
+
+body[data-year="2027"] #search-input:focus,
+body[data-year="2027"] #type-filter:focus {
+  border-color: #d9829a;
+  transition: border-color 0.1s ease;
+}
+
+body[data-year="2027"] .section-title {
+  color: #d9829a;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  border-bottom: 2px solid #d9829a;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+body[data-year="2027"] .marquee-2027 {
+  display: block;
+  background: #d9829a;
+  color: #ffffff;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 4px 0;
+  margin-bottom: 20px;
+  border-top: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+body[data-year="2027"] .header-text h1 {
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-weight: 800;
+  background-color: #d9829a;
+  color: #ffffff;
+  letter-spacing: 1px;
+  border: 3px solid #ffffff;
+}
+
+body[data-year="2027"] .header-text p {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #242832;
+  border-left: 4px solid #d9829a;
+}
+
+body[data-year="2027"] .header-img {
+  border: 3px solid #ffffff;
+}
+
+body[data-year="2027"] a {
+  color: #ffffff;
+  background-color: #242832;
+  padding: 2px 6px;
+  text-decoration: none;
+  border-left: 3px solid #d9829a;
+  font-weight: bold;
+  transition: all 0.15s ease;
+}
+
+body[data-year="2027"] a:hover {
+  background-color: #d9829a;
+  color: #ffffff;
+}
+
+body[data-year="2027"] .tab-btn {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  border: 2px solid #ffffff;
+  background: #222222;
+  color: #ffffff;
+  border-radius: 0px;
+}
+
+body[data-year="2027"] .tab-btn.active {
+  background: #d9829a;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+body[data-year="2027"] table {
+  border: 3px solid #ffffff;
+  background: #222222;
+}
+
+body[data-year="2027"] th {
+  background-color: #d9829a;
+  color: #ffffff;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-weight: normal;
+  border-bottom: 3px solid #ffffff;
+}
+
+body[data-year="2027"] tr {
+  border-bottom: 1px solid #333333;
+}
+
+body[data-year="2027"] tr:nth-child(even) {
+  background-color: transparent;
+}
+
+body[data-year="2027"] td {
+  border: 1px solid #333333;
+  color: #e0e0ea;
+  height: 80px;
+  border: none;
+  border-bottom: 1px solid #333333;
+}
+
+body[data-year="2027"] td.col-meta,
+body[data-year="2027"] td.col-date {
+  font-family: Verdana, Arial;
+  font-size: 11px;
+  color: #cccccc !important;
+}
+
+body[data-year="2027"] td.col-title {
+  font-family: Verdana, Arial;
+  font-size: 13px;
+}
+
+body[data-year="2027"] td.col-extra {
+  font-family: Verdana, Arial;
+  font-size: 12px;
+}
+
+body[data-year="2027"] tr.row-minor td {
+  height: auto;
+  font-size: 11px !important;
+  color: #888888 !important;
+}
+
+body[data-year="2027"] .comment-corner-mark {
+  border-color: transparent #d9829a transparent transparent;
+}
+
+body[data-year="2027"] .comment-popover {
+  background-color: #222222;
+  border: 2px solid #ffffff;
+  color: #e0e0ea;
+  border-radius: 0px;
+}
+
+body[data-year="2027"] .comment-popover-header {
+  color: #d9829a;
+  border-bottom: 1px solid #333333;
+}
+
+body[data-year="2027"] .comment-popover-body {
+  color: #f0f0f5;
+  font-size: 12px;
+}
+
+body[data-year="2027"] .comment-popover-body.is-truncated::after {
+  background: linear-gradient(to bottom, transparent, #222222);
+}
+
+body[data-year="2027"] .comment-expand-btn {
+  color: #d9829a;
+}
+
+body[data-year="2027"] .comment-expand-btn:hover {
+  color: #ffffff;
+}
+
+body[data-year="2027"] .comment-modal-box {
+  background-color: #222222;
+  border: 2px solid #ffffff;
+  color: #e0e0ea;
+  border-radius: 0px;
+}
+
+body[data-year="2027"] .comment-modal-header {
+  color: #d9829a;
+  border-bottom: 1px solid #333333;
+}
+
+body[data-year="2027"] .comment-modal-body {
+  color: #f0f0f5;
+}
+
+body[data-year="2027"] .progress-log-jump-btn {
+  background-color: #222222;
+  color: #d9829a;
+  border: 1px solid #d9829a;
+  box-shadow: -6px 0 8px #222222;
+}
+
+body[data-year="2027"] .progress-log-jump-btn:hover {
+  background-color: #d9829a;
+  color: #ffffff;
+}
+
+body[data-year="2027"] .last-updated-badge {
+  background-color: #222222;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  border-radius: 0px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+
+body[data-year="2027"] .search-clear-btn {
+  color: #8b92a5;
+}
+
+body[data-year="2027"] .search-clear-btn:hover {
+  color: #d9829a;
+}
+
+body[data-year="2027"] .in-progress-badge {
+  background-color: #d9829a;
+}
