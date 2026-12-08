@@ -472,7 +472,11 @@ function createRowElement(row, cfg, isInProgress) {
     }
 
     const entryId = cfg.id !== -1 && row[cfg.id] ? row[cfg.id].trim() : "";
-    const baseId = entryId ? entryId.split("-")[0].trim() : "";
+    const thumbId = entryId
+      ? entryId.startsWith("X-")
+        ? entryId
+        : entryId.split("-")[0].trim()
+      : "";
     const thumbnailUrl =
       cfg.thumbnail !== -1 && row[cfg.thumbnail]
         ? row[cfg.thumbnail].trim()
@@ -482,9 +486,9 @@ function createRowElement(row, cfg, isInProgress) {
     wrapper.className = "col-title-content";
 
     if (cfg.thumbnail !== -1) {
-      if (baseId && !baseId.startsWith("X-") && thumbnailUrl) {
+      if (thumbId && thumbnailUrl) {
         const img = document.createElement("img");
-        img.src = `../thumbs/${baseId}.png`;
+        img.src = `../thumbs/${thumbId}.png`;
         img.alt = "";
         img.className = "row-thumbnail" + (isInProgress ? " in-progress" : "");
 
