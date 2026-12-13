@@ -500,7 +500,7 @@ td.col-meta {
 th.col-extra,
 td.col-extra {
   width: auto;
-  min-width: 300px;
+  min-width: 500px;
   border-right: none !important;
   position: relative;
   overflow: visible;
@@ -940,5 +940,22 @@ td.col-extra:hover .comment-popover {
   border: 1px solid #3b4760;
   background-color: #000000;
   flex-shrink: 0;
-  display: none /* maybee */
+  display: none; /* maybee */
+}
+
+.formula-warning-banner {
+  display: none;
+  position: fixed;
+  bottom: 54px;
+  right: 16px;
+  max-width: 340px;
+  background-color: #2b1114;
+  border: 2px solid #ef4444;
+  color: #ff6b6b;
+  padding: 8px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  z-index: 1001;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
 }

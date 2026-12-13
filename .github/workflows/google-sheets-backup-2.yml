@@ -78,6 +78,27 @@ jobs:
             fi
           done
 
+      - name: Check for Formula Errors Independently
+        id: formula_check
+        run: |
+          ERROR_PATTERN='(#REF!|#DIV/0!|#VALUE!|#NAME\?|#N/A|#NUM!|#NULL!|#ERROR!)'
+
+          if grep -rnwE "$ERROR_PATTERN" csv/trackingsheet-*.csv; then
+            echo "Detected formula error in tracking sheet CSV(s) — blocking tracking sheet updates."
+            echo "ts_has_error=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No formula errors in tracking sheet CSVs."
+            echo "ts_has_error=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if grep -rnwE "$ERROR_PATTERN" csv/progresslog.csv; then
+            echo "Detected formula error in progresslog.csv — blocking progress log updates."
+            echo "pl_has_error=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No formula errors in progresslog.csv."
+            echo "pl_has_error=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Download and Resize Missing Thumbnails
         run: |
           python - << 'EOF'
@@ -146,6 +167,9 @@ jobs:
           EOF
 
       - name: Commit and Push Updated Backups
+        env:
+          TS_HAS_ERROR: ${{ steps.formula_check.outputs.ts_has_error }}
+          PL_HAS_ERROR: ${{ steps.formula_check.outputs.pl_has_error }}
         run: |
           set -e
           git config --global user.name "github-actions[bot]"
@@ -154,23 +178,67 @@ jobs:
           TIMESTAMP=$(date -u +"%d/%m/%Y %H:%M UTC")
           CHANGES_MADE=false
 
-          # Check Tracking Sheet changes
-          git add csv/trackingsheet-*.csv
-          if ! git diff --quiet --staged; then
-            echo "$TIMESTAMP" > trackingsheet-last-updated.txt
+          # --- 1. Tracking Sheets ---
+          if [ "$TS_HAS_ERROR" = "true" ]; then
+            git checkout -- csv/trackingsheet-*.csv 2>/dev/null || true
+
+            PREV_TS=""
+            if [ -f trackingsheet-last-updated.txt ]; then
+              PREV_TS=$(head -n 1 trackingsheet-last-updated.txt)
+            fi
+            {
+              [ -n "$PREV_TS" ] && echo "$PREV_TS" || echo "$TIMESTAMP"
+              echo "STATUS:FORMULA_ERROR"
+            } > trackingsheet-last-updated.txt
             git add trackingsheet-last-updated.txt
-            CHANGES_MADE=true
+            if ! git diff --quiet --staged; then
+              CHANGES_MADE=true
+            fi
+          else
+            git add csv/trackingsheet-*.csv
+            if ! git diff --quiet --staged; then
+              echo "$TIMESTAMP" > trackingsheet-last-updated.txt
+              git add trackingsheet-last-updated.txt
+              CHANGES_MADE=true
+            elif [ -f trackingsheet-last-updated.txt ] && grep -q "^STATUS:FORMULA_ERROR$" trackingsheet-last-updated.txt; then
+              PREV_TS=$(head -n 1 trackingsheet-last-updated.txt)
+              [ -n "$PREV_TS" ] && echo "$PREV_TS" > trackingsheet-last-updated.txt || echo "$TIMESTAMP" > trackingsheet-last-updated.txt
+              git add trackingsheet-last-updated.txt
+              CHANGES_MADE=true
+            fi
           fi
 
-          # Check Progress Log changes
-          git add csv/progresslog.csv
-          if ! git diff --quiet --staged; then
-            echo "$TIMESTAMP" > progresslog-last-updated.txt
+          # --- 2. Progress Log ---
+          if [ "$PL_HAS_ERROR" = "true" ]; then
+            git checkout -- csv/progresslog.csv 2>/dev/null || true
+
+            PREV_PL_TS=""
+            if [ -f progresslog-last-updated.txt ]; then
+              PREV_PL_TS=$(head -n 1 progresslog-last-updated.txt)
+            fi
+            {
+              [ -n "$PREV_PL_TS" ] && echo "$PREV_PL_TS" || echo "$TIMESTAMP"
+              echo "STATUS:FORMULA_ERROR"
+            } > progresslog-last-updated.txt
             git add progresslog-last-updated.txt
-            CHANGES_MADE=true
+            if ! git diff --quiet --staged; then
+              CHANGES_MADE=true
+            fi
+          else
+            git add csv/progresslog.csv
+            if ! git diff --quiet --staged; then
+              echo "$TIMESTAMP" > progresslog-last-updated.txt
+              git add progresslog-last-updated.txt
+              CHANGES_MADE=true
+            elif [ -f progresslog-last-updated.txt ] && grep -q "^STATUS:FORMULA_ERROR$" progresslog-last-updated.txt; then
+              PREV_PL_TS=$(head -n 1 progresslog-last-updated.txt)
+              [ -n "$PREV_PL_TS" ] && echo "$PREV_PL_TS" > progresslog-last-updated.txt || echo "$TIMESTAMP" > progresslog-last-updated.txt
+              git add progresslog-last-updated.txt
+              CHANGES_MADE=true
+            fi
           fi
 
-          # Check Thumbnails directory changes
+          # --- 3. Thumbnails ---
           git add thumbs/*.png 2>/dev/null || true
           if ! git diff --quiet --staged; then
             CHANGES_MADE=true

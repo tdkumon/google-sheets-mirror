@@ -105,10 +105,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fetch("../progresslog-last-updated.txt?v=" + Date.now())
     .then((response) => response.text())
-    .then((timestamp) => {
+    .then((rawText) => {
       const badge = document.getElementById("last-updated");
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const hasFormulaError = lines.some(
+        (line) => line === "STATUS:FORMULA_ERROR",
+      );
+      const timestampLine =
+        lines.find((line) => line !== "STATUS:FORMULA_ERROR") || "";
+
       if (badge) {
-        badge.textContent = `Last updated: ${formatUTCToLocal(timestamp)}`;
+        if (timestampLine) {
+          badge.textContent = `Last updated: ${formatUTCToLocal(timestampLine)}`;
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      let warningEl = document.getElementById("formula-warning-banner");
+      if (hasFormulaError && badge) {
+        if (!warningEl) {
+          warningEl = document.createElement("div");
+          warningEl.id = "formula-warning-banner";
+          warningEl.className = "formula-warning-banner";
+          badge.insertAdjacentElement("afterend", warningEl);
+        }
+        warningEl.textContent =
+          "automated warning: some formula broke in google sheets, not updating until fixed";
+        warningEl.style.display = "block";
+      } else if (warningEl) {
+        warningEl.style.display = "none";
       }
     })
     .catch(() => {

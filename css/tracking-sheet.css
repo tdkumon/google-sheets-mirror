@@ -1276,3 +1276,118 @@ body[data-year="2027"] .search-clear-btn:hover {
 body[data-year="2027"] .in-progress-badge {
   background-color: #d9829a;
 }
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body[data-year="2024"],
+body[data-year="2025"],
+body[data-year="2026"] {
+  margin: 0;
+  padding: 24px;
+}
+
+body[data-year="2027"] .asddd {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: #212121;
+  min-height: 100vh;
+}
+
+body[data-year="2027"] .asddd .header-section,
+body[data-year="2027"] .asddd .nav-tabs,
+body[data-year="2027"] .asddd .search-container,
+body[data-year="2027"] .asddd #table-container {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+body[data-year="2027"] th.col-title,
+body[data-year="2027"] td.col-title {
+  width: 50%;
+  min-width: 360px;
+  position: relative;
+}
+
+body[data-year="2027"] th.col-date,
+body[data-year="2027"] td.col-date {
+  width: 120px;
+  min-width: 110px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+body[data-year="2027"] th.col-meta,
+body[data-year="2027"] td.col-meta {
+  width: 110px;
+  min-width: 100px;
+  text-align: center;
+}
+
+body[data-year="2027"] th.col-extra,
+body[data-year="2027"] td.col-extra {
+  width: 110px;
+  min-width: 100px;
+  position: relative;
+  overflow: visible;
+}
+
+body[data-year="2027"] td.col-extra {
+  text-align: center;
+  padding-left: 16px;
+}
+
+body[data-year="2027"] .comment-corner-mark {
+  display: none;
+}
+
+.comment-bubble-icon {
+  display: none;
+}
+
+body[data-year="2027"] .comment-bubble-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #d9829a;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+body[data-year="2027"] td.col-extra:hover .comment-bubble-icon {
+  color: #ffffff;
+}
+
+@media (max-width: 2090px) {
+  body[data-year="2027"] .bottom-right-shinobu {
+    display: block;
+  }
+}
+
+@media (max-width: 1590px) {
+  body[data-year="2027"] .bottom-right-shinobu {
+    display: none;
+  }
+}
+
+.formula-warning-banner {
+  display: none;
+  position: fixed;
+  bottom: 54px;
+  right: 16px;
+  max-width: 340px;
+  background-color: #2b1114;
+  border: 2px solid #ef4444;
+  color: #ff6b6b;
+  padding: 8px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  z-index: 1001;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+}

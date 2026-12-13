@@ -12,7 +12,7 @@ const YEAR_CONFIGS = {
     title: 2,
     start: 4,
     finish: 5,
-    extra: 6,
+    extra: 1000,
     type: 8,
     daysSpent: 9,
     comment: 10,
@@ -118,10 +118,15 @@ function renderNoteCell(note, comment) {
   const escapedNote = escapeHTML(note);
   if (!comment) return escapedNote;
 
+  const is2027 = currentYear === "2027";
+  const indicatorHtml = is2027
+    ? `<span class="comment-bubble-icon">💬&#xFE0E;</span>`
+    : `<div class="comment-corner-mark"></div>`;
+
   const escapedComment = escapeHTML(comment);
   const isLong = comment.length > 350 || comment.split("\n").length > 3;
 
-  return `${escapedNote}<div class="comment-corner-mark"></div><div class="comment-popover"><div class="comment-popover-header"><span>Comment</span><button type="button" class="comment-fullscreen-btn" onclick="openCommentModal(this, event)">⛶</button></div><div class="comment-popover-body ${isLong ? "is-truncated" : ""}">${escapedComment}</div>${isLong ? `<button type="button" class="comment-expand-btn" onclick="toggleCommentExpand(this, event)">Show more</button>` : ""}</div>`;
+  return `${escapedNote}${indicatorHtml}<div class="comment-popover"><div class="comment-popover-header"><span>Comment</span><button type="button" class="comment-fullscreen-btn" onclick="openCommentModal(this, event)">⛶</button></div><div class="comment-popover-body ${isLong ? "is-truncated" : ""}">${escapedComment}</div>${isLong ? `<button type="button" class="comment-expand-btn" onclick="toggleCommentExpand(this, event)">Show more</button>` : ""}</div>`;
 }
 
 function toggleCommentExpand(btn, event) {
@@ -664,9 +669,39 @@ const searchClearBtn = document.getElementById("search-clear-btn");
 
 fetch("../trackingsheet-last-updated.txt?v=" + Date.now())
   .then((response) => response.text())
-  .then((timestamp) => {
-    document.getElementById("last-updated").textContent =
-      `Last updated: ${formatUTCToLocal(timestamp)}`;
+  .then((rawText) => {
+    const lines = rawText
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+
+    const hasFormulaError = lines.some(
+      (line) => line === "STATUS:FORMULA_ERROR",
+    );
+    const timestampLine =
+      lines.find((line) => line !== "STATUS:FORMULA_ERROR") || "";
+
+    const badgeEl = document.getElementById("last-updated");
+    if (timestampLine) {
+      badgeEl.textContent = `Last updated: ${formatUTCToLocal(timestampLine)}`;
+    } else {
+      badgeEl.style.display = "none";
+    }
+
+    let warningEl = document.getElementById("formula-warning-banner");
+    if (hasFormulaError) {
+      if (!warningEl) {
+        warningEl = document.createElement("div");
+        warningEl.id = "formula-warning-banner";
+        warningEl.className = "formula-warning-banner";
+        badgeEl.insertAdjacentElement("afterend", warningEl);
+      }
+      warningEl.textContent =
+        "automated warning: some formula broke in google sheets, not updating until fixed";
+      warningEl.style.display = "block";
+    } else if (warningEl) {
+      warningEl.style.display = "none";
+    }
   })
   .catch(() => {
     document.getElementById("last-updated").style.display = "none";
