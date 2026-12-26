@@ -763,6 +763,7 @@ td.col-extra:hover .comment-popover {
   font-weight: 700;
   color: #99a0b0;
   font-family: "Noto Sans JP", sans-serif;
+  display: none; // asd asdsadsads javascript
 }
 
 .entry-card {
