@@ -8,17 +8,18 @@ let currentYear = "2026";
 let rawParsedRows = [];
 
 const YEAR_CONFIGS = {
-  /*2027: {
+  2027: {
     title: 2,
-    start: 4,
-    finish: 5,
+    start: 5,
+    finish: 6,
     extra: 1000,
-    type: 8,
-    daysSpent: 9,
+    type: 4,
+    daysSpent: 7,
     comment: 10,
-    id: 12,
-    thumbnail: 13,
-  },*/
+    id: 11,
+    thumbnail: 12,
+    weight: 13,
+  },
   2026: {
     title: 2,
     start: 4,
@@ -29,6 +30,7 @@ const YEAR_CONFIGS = {
     comment: 10,
     id: 12,
     thumbnail: 13,
+    weight: 0,
   },
   2025: {
     title: 2,
@@ -40,6 +42,7 @@ const YEAR_CONFIGS = {
     comment: 9,
     id: -1,
     thumbnail: -1,
+    weight: 0,
   },
   2024: {
     title: 1,
@@ -51,6 +54,7 @@ const YEAR_CONFIGS = {
     comment: -1,
     id: -1,
     thumbnail: -1,
+    weight: 0,
   },
 };
 
@@ -457,17 +461,20 @@ function renderTables() {
 function createRowElement(row, cfg, isInProgress) {
   const tr = document.createElement("tr");
 
-  const colAVal = row[0] ? row[0].trim().toLowerCase() : "";
-  if (colAVal === "minor") {
+  const weightVal =
+    cfg.weight !== -1 && row[cfg.weight]
+      ? row[cfg.weight].trim().toLowerCase()
+      : "";
+  if (weightVal === "minor") {
     tr.classList.add("row-minor");
-  } else if (colAVal === "major") {
+  } else if (weightVal === "major") {
     tr.classList.add("row-major");
   }
 
   if (cfg.title !== -1) {
     const td = document.createElement("td");
     td.className = "col-title";
-    if (colAVal === "major") {
+    if (weightVal === "major") {
       td.classList.add("title-major");
     }
 
@@ -489,9 +496,10 @@ function createRowElement(row, cfg, isInProgress) {
 
     const wrapper = document.createElement("div");
     wrapper.className = "col-title-content";
+    const isMinor = weightVal === "minor";
 
     if (cfg.thumbnail !== -1) {
-      if (thumbId && thumbnailUrl) {
+      if (!isMinor && thumbId && thumbnailUrl) {
         const img = document.createElement("img");
         img.src = `../thumbs/${thumbId}.png`;
         img.alt = "";
@@ -502,7 +510,7 @@ function createRowElement(row, cfg, isInProgress) {
           this.src = thumbnailUrl;
         };
         wrapper.appendChild(img);
-      } else if (thumbnailUrl) {
+      } else if (!isMinor && thumbnailUrl) {
         const img = document.createElement("img");
         img.src = thumbnailUrl;
         img.alt = "";
