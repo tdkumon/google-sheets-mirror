@@ -2,7 +2,7 @@ name: Automated Sheet & Progress Log Backup
 
 on:
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -108,6 +108,7 @@ jobs:
           from pathlib import Path
           import requests
           from PIL import Image
+          import re
 
           thumbs_dir = Path("thumbs")
           thumbs_dir.mkdir(exist_ok=True)
@@ -144,15 +145,49 @@ jobs:
                       + f" ({source_name})"
                   )
 
-          # Tracking sheets: Column M (index 12) = ID, Column N (index 13) = URL
+
+          fallback_indices = {
+              2026: (12, 13),
+              2027: (11, 12),
+          }
+
+          def find_thumb_columns(rows):
+              for row in rows:
+                  normalized = [cell.strip().lower() for cell in row]
+                  if "id" in normalized:
+                      id_idx = normalized.index("id")
+                      url_idx = next(
+                          (i for i, col in enumerate(normalized) if col in ("thumb", "thumbs", "thumbnail", "thumbnails")),
+                          None,
+                      )
+                      if url_idx is not None:
+                          return id_idx, url_idx
+              return None
+
+          # Tracking sheets: 2026+ only; detect ID & thumb columns by header with fallback
           for csv_file in sorted(Path("csv").glob("trackingsheet-*.csv")):
+              match = re.search(r"trackingsheet-(\d{4})\.csv$", csv_file.name)
+              year = int(match.group(1)) if match else None
+              if year is not None and year < 2026:
+                  continue
+
               with open(csv_file, mode="r", encoding="utf-8", newline="") as f:
-                  for row in csv.reader(f):
-                      try:
-                          if len(row) > 13:
-                              process_thumbnail(row[12], row[13], csv_file.name)
-                      except Exception as e:
-                          print(f"Skipping row error in {csv_file.name}: {e}")
+                  rows = list(csv.reader(f))
+
+              cols = find_thumb_columns(rows) or fallback_indices.get(year)
+              if not cols:
+                  print(f"Skipping {csv_file.name}: could not find ID/thumb columns")
+                  continue
+
+              id_idx, url_idx = cols
+              max_idx = max(id_idx, url_idx)
+              for row_num, row in enumerate(rows, start=1):
+                  try:
+                      if len(row) > max_idx:
+                          process_thumbnail(row[id_idx], row[url_idx], csv_file.name)
+                  except Exception as e:
+                      print(f"Skipping row {row_num} error in {csv_file.name}: {e}")
+
           # Progress log: Column A (index 0) = ID, Column H (index 7) = URL, starting at row 9
           progress_log = Path("csv/progresslog.csv")
           if progress_log.exists():
